@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>All Bills</title></head>
+<body>
+  <h1>All Bills</h1>
+  <a href="/">Back to Home</a>
+  <table border="1">
+    <tr>
+      <th>Type</th><th>Amount</th><th>Month</th><th>Year</th><th>Actions</th>
+    </tr>
+    {% for bill in bills %}
+    <tr>
+      <td>{{ bill.bill_type }}</td>
+      <td>{{ bill.amount }}</td>
+      <td>{{ bill.month }}</td>
+      <td>{{ bill.year }}</td>
+      <td>
+        <a href="/edit/{{ bill.id }}/">Edit</a> |
+        <a href="/delete/{{ bill.id }}/">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
